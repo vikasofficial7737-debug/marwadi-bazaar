@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>मारवाड़ी बाज़ार — बोलो, भाव-ताव करो</title>
+  <meta name="description" content="Voice-first Marwadi bargaining simulator. Talk to a live shopkeeper character in three Rajasthan market scenes." />
+  <meta name="theme-color" content="#b3261e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='40' fill='%23d92d20' stroke='%231d120c' stroke-width='7'/%3E%3Cpath d='M50 16q10-10 22-4-4 12-18 12' fill='%232f7d32' stroke='%231d120c' stroke-width='5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="frame-outer">
+    <div class="frame-inner">
+      <header class="site-header">
+        <div class="brand">
+          <h1>मारवाड़ी बाज़ार</h1>
+          <p class="tagline">बोलो, भाव-ताव करो — सीधो मारवाड़ी में गल्लो</p>
+        </div>
+        <span id="engineBadge" class="badge badge-wait" title="How the shopkeeper answers">जाँच हो रही है…</span>
+        <div class="scene-pills" id="scenePills" role="tablist" aria-label="Choose a market scene"></div>
+      </header>
+
+      <main class="wrap">
+        <!-- ───────── Voice call stage ───────── -->
+        <section class="stage sc-sabzi" id="stage" aria-label="Live voice scene">
+          <div class="bunting" id="bunting" aria-hidden="true"></div>
+
+          <div class="scene-bg">
+            <div class="arch" aria-hidden="true">
+              <div class="arch-roof"></div>
+            </div>
+
+            <div class="character-wrap">
+              <svg class="keeper-svg" viewBox="0 0 200 240" role="img" aria-label="Animated Marwadi shopkeeper">
+                <!-- voice arcs while talking -->
+                <g class="voice-arcs" aria-hidden="true">
+                  <path class="varc v1" d="M150 136 Q162 150 150 166" fill="none" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" />
+                  <path class="varc v2" d="M166 126 Q184 150 166 176" fill="none" stroke="#fff4d6" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+                  <path class="varc v1" d="M50 136 Q38 150 50 166" fill="none" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" />
+                </g>
+
+                <g class="char-body">
+                  <path d="M15 240 Q20 160 100 160 T185 240 Z" fill="var(--kurta)" stroke="#1d120c" stroke-width="5" stroke-linejoin="round" />
+                  <path d="M84 164 L100 198 L116 164" fill="none" stroke="#1d120c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M100 198 L100 240" stroke="#1d120c" stroke-width="3.5" opacity="0.55" />
+                  <circle cx="100" cy="212" r="4.5" fill="var(--safa)" stroke="#1d120c" stroke-width="3" />
+                </g>
+
+                <g class="char-head">
+                  <circle cx="46" cy="112" r="11" fill="#c98a5e" stroke="#1d120c" stroke-width="4" />
+                  <circle cx="154" cy="112" r="11" fill="#c98a5e" stroke="#1d120c" stroke-width="4" />
+                  <circle cx="46" cy="126" r="5" fill="#ffd166" stroke="#1d120c" stroke-width="2.5" />
+                  <circle cx="154" cy="126" r="5" fill="#ffd166" stroke="#1d120c" stroke-width="2.5" />
+                  <ellipse cx="100" cy="114" rx="52" ry="58" fill="#d9996b" stroke="#1d120c" stroke-width="5" />
+
+                  <!-- turban -->
+                  <path d="M42 92 Q30 14 100 14 T160 86 Q105 55 42 92 Z" fill="var(--safa)" stroke="#1d120c" stroke-width="5" stroke-linejoin="round" />
+                  <path d="M52 74 Q100 40 152 64 M64 50 Q105 25 144 45" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round" />
+                  <path d="M156 62 Q192 92 168 146 L150 92 Z" fill="var(--safa-dark)" stroke="#1d120c" stroke-width="4" stroke-linejoin="round" />
+                  <circle cx="100" cy="46" r="7" fill="#ffd166" stroke="#1d120c" stroke-width="3" />
+
+                  <!-- brows -->
+                  <g class="brows">
+                    <path d="M66 96 q13 -10 26 0" fill="none" stroke="#1d120c" stroke-width="6" stroke-linecap="round" />
+                    <path d="M108 96 q13 -10 26 0" fill="none" stroke="#1d120c" stroke-width="6" stroke-linecap="round" />
+                  </g>
+
+                  <!-- eyes -->
+                  <g class="eyes">
+                    <ellipse cx="80" cy="111" rx="8" ry="8.5" fill="#fff4d6" stroke="#1d120c" stroke-width="3.5" />
+                    <ellipse cx="120" cy="111" rx="8" ry="8.5" fill="#fff4d6" stroke="#1d120c" stroke-width="3.5" />
+                    <circle class="pupil" cx="80" cy="112" r="4.6" fill="#1d120c" />
+                    <circle class="pupil" cx="120" cy="112" r="4.6" fill="#1d120c" />
+                  </g>
+
+                  <!-- mouth -->
+                  <g class="mouth">
+                    <ellipse cx="100" cy="150" rx="13" ry="4.4" fill="#5a1a12" stroke="#1d120c" stroke-width="2.5" />
+                    <ellipse class="mouth-open" cx="100" cy="151" rx="9.5" ry="6.5" fill="#2b0d08" />
+                    <ellipse class="tongue" cx="100" cy="155.5" rx="5.6" ry="2.6" fill="#c9463c" />
+                  </g>
+
+                  <!-- mustache -->
+                  <path d="M100 134 C82 120 66 148 38 124 C46 154 84 152 100 140 C116 152 154 154 162 124 C134 148 118 120 100 134 Z" fill="#1d120c" stroke="#1d120c" stroke-width="2.5" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="counter">
+              <div class="counter-top"></div>
+              <div class="goods" id="goods"></div>
+            </div>
+          </div>
+
+          <div class="call-panel">
+            <div class="goal-chip" id="goalChip" title="Your goal in this scene">🎯 लक्ष्य</div>
+
+            <div class="keeper-line" id="keeperLine" aria-live="polite">
+              <div class="user-line" id="userLine" hidden></div>
+              <div class="speaker-row"><span class="speaker" id="speakerName">रामलाल जी</span><span class="speaker-says">बोल्या</span></div>
+              <p class="line-text" id="lineText"></p>
+            </div>
+
+            <div class="scene-actions">
+              <button id="soundBtn" class="chip-btn" type="button" aria-pressed="true" title="Shopkeeper voice on/off">🔊<span class="icon-label">आवाज़</span></button>
+              <button id="chatBtn" class="chip-btn" type="button" title="Open the conversation transcript">📜<span class="icon-label">बातचीत</span><span id="chatCount" class="dot-count" hidden>0</span></button>
+              <button id="resetBtn" class="chip-btn" type="button" title="Start this scene again">↻<span class="icon-label">फिर से</span></button>
+            </div>
+
+            <div class="controls">
+              <button class="side-btn" id="typeBtn" type="button" title="Type instead of speaking">⌨️<span>टाइप</span></button>
+
+              <div class="talk-zone">
+                <div class="wave" id="wave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <button id="micBtn" class="mic-btn" type="button" aria-label="Tap to start talking">
+                  <svg class="mic-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0V6ZM5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg>
+                </button>
+              </div>
+
+              <button class="side-btn" id="muteQuick" type="button" title="Stop the shopkeeper voice">⏹️<span>रोको</span></button>
+            </div>
+
+            <div class="talk-label" id="talkLabel">माइक दबाकर बोलो</div>
+
+            <form class="type-bar" id="typeBar" hidden autocomplete="off">
+              <input id="typeInput" type="text" maxlength="400" placeholder="मारवाड़ी में टाइप करो… (जैसे: भाव कित्तो है?)" aria-label="Type your line" />
+              <button type="submit">भेजो</button>
+            </form>
+
+            <p class="toast" id="toast" hidden></p>
+          </div>
+
+          <!-- Deal done overlay -->
+          <div class="deal-overlay" id="dealOverlay" hidden>
+            <div class="deal-card" role="dialog" aria-label="Deal result">
+              <div class="deal-emoji" id="dealEmoji" aria-hidden="true">🎉</div>
+              <h2 id="dealTitle">सौदा पक्को!</h2>
+              <p id="dealText"></p>
+              <div class="deal-actions">
+                <button class="deal-primary" id="dealAgain" type="button">फिर से बोलो</button>
+                <button class="deal-ghost" id="dealOther" type="button">दूसरो बाज़ार</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transcript drawer (optional chat) -->
+          <aside class="drawer" id="drawer" aria-label="Conversation transcript" hidden>
+            <div class="drawer-head">
+              <span>📜 बातचीत</span>
+              <button id="drawerClose" type="button" aria-label="Close transcript">✕</button>
+            </div>
+            <div class="drawer-list" id="drawerList"></div>
+            <div class="drawer-foot">यह सिर्फ़ देखने के लिए है। बात करने के लिए माइक दबाओ।</div>
+          </aside>
+        </section>
+
+        <footer class="site-footer">
+          <p>माइक दबाओ, मारवाड़ी में बोलो, और दुकानदार से भाव-ताव करो। माइक दोबारा दबाने तक वो सुनता रहेगा।</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
