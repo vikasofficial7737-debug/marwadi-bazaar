@@ -58,7 +58,8 @@ When the deal is settled, a "सौदा पक्को!" card shows up with t
 Browser (public/)
   index.html  · call stage, animated shopkeeper SVG, pills, drawer
   styles.css  · scene art, talking/listening animations, responsive call UI
-  app.js      · scenes, mic recorder → WAV, audio playback + mouth meter, SSE client,
+  app-data.js + app.js + app-audio.js + app-input.js + app-engine.js
+              · scenes, mic recorder → WAV, audio playback + mouth meter, SSE client,
                 local bargaining fallback
       │  POST /api/transcribe  (JSON base64 WAV)   → Sarvam Saaras v4 → { text }
       │  POST /api/chat        (JSON history)      → BytePlus ModelArk  → SSE text stream
@@ -154,7 +155,11 @@ The repo ships `freebuff-site.json`. Create a site, deploy, then add `ARK_API_KE
 ```
 public/index.html   call stage, animated shopkeeper, drawer, deal overlay
 public/styles.css   scene themes, animations, responsive layout
-public/app.js       scenes, recorder → WAV, TTS audio queue + mouth meter, SSE client, local engine
+public/app-data.js  scenes, items and talk templates
+public/app.js       elements, state and UI helpers
+public/app-audio.js voice output: TTS queue, mouth meter, browser-voice fallback
+public/app-input.js hands-free loop, mic recorder → WAV, browser speech recognition
+public/app-engine.js replies: local engine, streamed AI, deal overlay, events
 worker.js           Worker: static + /api/chat, /api/transcribe, /api/tts, /api/status
 wrangler.jsonc      Cloudflare config
 freebuff-site.json  Freebuff Sites deploy manifest
