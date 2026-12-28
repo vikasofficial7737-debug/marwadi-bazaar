@@ -1,0 +1,14 @@
+{
+  "name": "marwadi-bazaar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice-first Marwadi bargaining simulator with an animated talking shopkeeper and streamed AI replies.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --ip 0.0.0.0 --port 8787",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  }
+}
